@@ -1,25 +1,25 @@
 # D3CK3R — Michael Decker
-Personal digital business card · Modern Heritage · v0.1 review draft
+Personal digital business card · Modern Heritage · v0.1 release candidate
 
 ## Local preview
 From the repository root: `python3 -m http.server 8000`, then open http://localhost:8000.
 No build step, backend, dependencies or external assets.
 
 - `index.html`, `en/index.html`: German and English landing page
-- `imprint.html`, `privacy.html`, and equivalents in `en/`: legal review drafts
+- `imprint.html`, `privacy.html`, and equivalents in `en/`: confirmed legal pages
 - `assets/`: shared stylesheet, original crest and favicon
 - `tests/check_site.py`: run with Python 3 to verify local references
 - `BRAND_STANDARD.md`, `VERSION.md`: design and release baseline
 
-## Release checklist — NOT approved
-- [x] Design, original crest and dialog CTA positively reviewed; claim remains subject to final approval.
+## Release checklist — content approved; deployment pending
+- [x] Design, original crest, dialog CTA and claim approved.
 - [x] Personal non-commercial operator, public address, contact and email provider confirmed; DE/EN legal pages populated.
-- [ ] Final review of privacy text: confirm the stated email retention practice, applicable provider arrangements and international-transfer details, and approve legal pages.
-- [ ] Verify dialog@d3ck3r.de receives mail.
+- [x] Privacy text and stated email retention practice approved by the operator. Provider and international transfer information based on public provider documentation; contract-specific arrangements were not independently inspected.
+- [x] Operator confirms dialog@d3ck3r.de forwarding test succeeded.
 - [x] Domain registrar confirmed: IONOS; email forwarding to WEB.DE confirmed.
 - [ ] Verify domain ownership in GitHub and configure DNS; protect existing email records.
-- [ ] Remove preview noindex tags, allow intended public pages in robots.txt; verify final canonical and Open Graph URLs.
-- [ ] Create RELEASE_APPROVED.md only after approval and successful review.
+- [x] Preview noindex tags removed from content pages; robots.txt allows crawling and sitemap; canonical and Open Graph point to d3ck3r.de.
+- [x] RELEASE_APPROVED.md records content approval; manual production dispatch remains separate.
 - [ ] Merge approved PR into main. In Settings → Pages select GitHub Actions. Restrict github-pages environment to main.
 - [ ] Actions → Publish D3CK3R Website → Run workflow (main), type RELEASE. Verify success, page content, and navigation.
 
