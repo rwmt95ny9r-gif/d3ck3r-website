@@ -1,11 +1,12 @@
 # D3CK3R
-Family-oriented website · Modern Heritage · v0.4
+Family-oriented website · Modern Heritage · v0.5
 
 ## Local preview
 From the repository root: `python3 -m http.server 8000`, then open http://localhost:8000.
 No build step, backend, dependencies or external assets.
 
 - `index.html`, `en/index.html`: German and English landing page
+- `kosmos.html`, `en/kosmos.html`: family project overview
 - `imprint.html`, `privacy.html`, and equivalents in `en/`: confirmed legal pages
 - `assets/`: shared stylesheet, original crest and favicon
 - `tests/check_site.py`: run with Python 3 to verify local references
