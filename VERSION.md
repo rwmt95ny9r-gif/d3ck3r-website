@@ -1,3 +1,6 @@
+# Version 0.4 — 16 December 2026
+Remove the prominent hero CTA on both landing pages and replace the visible email address in the contact section with a compact, left-aligned outlined email link (44px minimum height). Keep the claim, crest, accent color, header navigation, email destination, legal pages and manual deployment unchanged. Refine hero spacing after CTA removal.
+
 # Version 0.3 — 15 December 2026
 Less is more: remove the repeated hero wordmark and decorative rule on both landing pages; promote the existing claim to the accessible main heading. Adjust shared accent from #65C6DD to #41A4BF, inspired by the crest’s brighter blue tones, including favicon. Refine mobile spacing. Original crest, contact, navigation, legal content and deployment configuration remain unchanged.
 
