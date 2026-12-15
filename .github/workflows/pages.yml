@@ -32,7 +32,7 @@ jobs:
       - name: Prepare public site
         run: |
           mkdir -p _site/en
-          cp index.html imprint.html privacy.html 404.html robots.txt sitemap.xml _site/
+          cp index.html kosmos.html imprint.html privacy.html 404.html robots.txt sitemap.xml _site/
           cp en/*.html _site/en/
           cp -R assets _site/
       - uses: actions/upload-pages-artifact@v5
