@@ -16,7 +16,7 @@ for f in root.rglob('*.html'):
     page=Page(); page.feed(f.read_text()); pages[f.resolve()]=page
     assert page.lang in ('de','en'), f
     assert 'main' in page.ids, f
-assert len(pages)==7
+assert len(pages)==9
 count=0
 for f,page in pages.items():
     for ref in page.refs:
@@ -52,3 +52,18 @@ assert '#65c6dd' not in css and '#65c6dd' not in favicon
 assert '.accent-rule' not in css and '.cta' not in css
 assert '.contact-button' in css and 'min-height: 44px' in css
 print('PASS: minimal bilingual hero, single contact email button, matching accent and legal operator regression checks.')
+
+# v0.5: complete bilingual project grid and verified internal navigation.
+for f in (root/'kosmos.html', root/'en/kosmos.html'):
+    html=f.read_text()
+    assert html.count('class="kosmos-card"') == 6, f
+    assert html.count('class="kosmos-arrow"') == 5, f
+    assert 'class="kosmos-next"><div class="kosmos-card"' in html, f
+    for url in ["https://minds4motion.com/","https://d2ce4i.com/","https://luogodelcuore.com/","https://von0auf100.com/","https://0911events.com/"]:
+        assert html.count('href="'+url+'"') == 1, (f,url)
+    assert '0911events.de' not in html, f
+for f in pages:
+    assert 'kosmos.html' in f.read_text(), f
+assert '.kosmos-next:last-child:nth-child(odd) { grid-column: 1 / -1; }' in css
+assert 'cp index.html kosmos.html' in (root/'.github/workflows/pages.yml').read_text()
+print('PASS: bilingual Kosmos grid, approved project destinations and all-page navigation.')

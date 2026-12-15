@@ -1,3 +1,6 @@
+# Version 0.5 — 16 December 2026
+Separate bilingual Kosmos/Cosmos page, global navigation and sitemap links. Five linked project cards and a non-link Next Generation card, expanding to full row when the final item is odd. The original home content, legal content, crest, accent and manual release mechanism remain unchanged. The Luogo del cuore URL is the planned production address; project links need not all be live yet.
+
 # Version 0.4 — 16 December 2026
 Remove the prominent hero CTA on both landing pages and replace the visible email address in the contact section with a compact, left-aligned outlined email link (44px minimum height). Keep the claim, crest, accent color, header navigation, email destination, legal pages and manual deployment unchanged. Refine hero spacing after CTA removal.
 
