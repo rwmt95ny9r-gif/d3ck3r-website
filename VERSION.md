@@ -1,3 +1,6 @@
+# Version 0.3 — 15 December 2026
+Less is more: remove the repeated hero wordmark and decorative rule on both landing pages; promote the existing claim to the accessible main heading. Adjust shared accent from #65C6DD to #41A4BF, inspired by the crest’s brighter blue tones, including favicon. Refine mobile spacing. Original crest, contact, navigation, legal content and deployment configuration remain unchanged.
+
 # Version 0.2 — 15 December 2026
 Family-oriented landing page: remove the personal name below the D3CK3R wordmark in both languages and from the landing-page title/social metadata. Crest, wordmark, cyan rule, claims, contact CTA, navigation and confirmed imprint/privacy pages remain unchanged. Manual Pages publishing remains in place.
 
