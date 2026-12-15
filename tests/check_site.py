@@ -30,3 +30,12 @@ for f,page in pages.items():
 assert (root/'assets/images/d3ck3r-crest.webp').stat().st_size==313486
 assert 'workflow_dispatch' in (root/'.github/workflows/pages.yml').read_text()
 print(f'PASS: {len(pages)} HTML pages, {count} local references and crest size.')
+
+# v0.2: family-oriented hero in both languages; legal operator stays named.
+for f in (root/'index.html', root/'en/index.html'):
+    html=f.read_text()
+    assert 'Michael Decker' not in html, f
+    assert 'id="hero-title"' in html and 'class="accent-rule"' in html and 'class="claim"' in html and 'class="cta"' in html, f
+for f in (root/'imprint.html', root/'en/imprint.html', root/'privacy.html', root/'en/privacy.html'):
+    assert 'Michael Decker' in f.read_text(), f
+print('PASS: bilingual family hero and legal operator regression checks.')
