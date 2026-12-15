@@ -12,10 +12,12 @@ No build step, backend, dependencies or external assets.
 - `BRAND_STANDARD.md`, `VERSION.md`: design and release baseline
 
 ## Release checklist — NOT approved
-- [ ] Approve crest, design and proposed wording „Klarheit. Haltung. Dialog.“
-- [ ] Confirm legal operator, legal form, serviceable address, other applicable mandatory contact/registration information, relevant supervisory authority, and email provider/retention/transfers. Confirm controller details and replace legal draft markers in both languages.
+- [x] Design, original crest and dialog CTA positively reviewed; claim remains subject to final approval.
+- [x] Personal non-commercial operator, public address, contact and email provider confirmed; DE/EN legal pages populated.
+- [ ] Final review of privacy text: confirm the stated email retention practice, applicable provider arrangements and international-transfer details, and approve legal pages.
 - [ ] Verify dialog@d3ck3r.de receives mail.
-- [ ] Confirm domain ownership and DNS; protect the existing email configuration.
+- [x] Domain registrar confirmed: IONOS; email forwarding to WEB.DE confirmed.
+- [ ] Verify domain ownership in GitHub and configure DNS; protect existing email records.
 - [ ] Remove preview noindex tags, allow intended public pages in robots.txt; verify final canonical and Open Graph URLs.
 - [ ] Create RELEASE_APPROVED.md only after approval and successful review.
 - [ ] Merge approved PR into main. In Settings → Pages select GitHub Actions. Restrict github-pages environment to main.
