@@ -1,2 +1,36 @@
-# d3ck3r-website
-d3ck3r-website
+# D3CK3R — Michael Decker
+Personal digital business card · Modern Heritage · v0.1 review draft
+
+## Local preview
+From the repository root: `python3 -m http.server 8000`, then open http://localhost:8000.
+No build step, backend, dependencies or external assets.
+
+- `index.html`, `en/index.html`: German and English landing page
+- `imprint.html`, `privacy.html`, and equivalents in `en/`: legal review drafts
+- `assets/`: shared stylesheet, original crest and favicon
+- `tests/check_site.py`: run with Python 3 to verify local references
+- `BRAND_STANDARD.md`, `VERSION.md`: design and release baseline
+
+## Release checklist — NOT approved
+- [ ] Approve crest, design and proposed wording „Klarheit. Haltung. Dialog.“
+- [ ] Confirm legal operator, legal form, serviceable address, other applicable mandatory contact/registration information, relevant supervisory authority, and email provider/retention/transfers. Confirm controller details and replace legal draft markers in both languages.
+- [ ] Verify dialog@d3ck3r.de receives mail.
+- [ ] Confirm domain ownership and DNS; protect the existing email configuration.
+- [ ] Remove preview noindex tags, allow intended public pages in robots.txt; verify final canonical and Open Graph URLs.
+- [ ] Create RELEASE_APPROVED.md only after approval and successful review.
+- [ ] Merge approved PR into main. In Settings → Pages select GitHub Actions. Restrict github-pages environment to main.
+- [ ] Actions → Publish D3CK3R Website → Run workflow (main), type RELEASE. Verify success, page content, and navigation.
+
+The Pages workflow deliberately never deploys on a push or pull request. It also refuses to build while review markers or preview-indexing restrictions remain. The public artifact contains only website files, not documentation/tests.
+
+## Domain
+Follow GitHub's [domain verification](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages) and [custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) instructions: verify domain ownership, configure d3ck3r.de in Pages before pointing DNS at GitHub, set the appropriate apex and optional www records with your registrar, wait for the DNS check, then enforce HTTPS. No CNAME file is required for Actions publishing. Do not change MX, SPF, DKIM, DMARC, nameservers or existing unrelated DNS records. No DNS or Pages settings have been changed by this PR.
+
+## Legal review references
+- [DDG § 5](https://www.gesetze-im-internet.de/ddg/__5.html)
+- [Medienstaatsvertrag § 18](https://www.die-medienanstalten.de/fileadmin/user_upload/Rechtsgrundlagen/Gesetze_Staatsvertraege/Medienstaatsvertrag_MStV.pdf)
+- [GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+- [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
+- [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
+
+Public website only. Never copy private/internal source material, personal records or secrets into this repository.

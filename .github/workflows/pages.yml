@@ -1,0 +1,53 @@
+name: Publish D3CK3R Website
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type RELEASE after legal, domain and design approval"
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && inputs.confirm == 'RELEASE'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Verify release readiness
+        run: |
+          test -f RELEASE_APPROVED.md || { echo 'Missing release approval'; exit 1; }
+          if grep -Eq 'Entwurf zur Freigabe|Review draft|zu bestätigen|to be confirmed' imprint.html privacy.html en/imprint.html en/privacy.html; then
+            echo 'Legal review not completed'; exit 1
+          fi
+          if grep -q 'noindex' index.html en/index.html || grep -qx 'Disallow: /' robots.txt; then
+            echo 'Preview indexing controls still active'; exit 1
+          fi
+          python3 tests/check_site.py
+      - name: Prepare public site
+        run: |
+          mkdir -p _site/en
+          cp index.html imprint.html privacy.html 404.html robots.txt sitemap.xml _site/
+          cp en/*.html _site/en/
+          cp -R assets _site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
