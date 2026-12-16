@@ -71,7 +71,7 @@ print('PASS: bilingual Kosmos grid, approved project destinations and all-page n
 # v0.6: approved source claims and equivalent English copy.
 de=(root/'kosmos.html').read_text()
 en=(root/'en/kosmos.html').read_text()
-for html,claims in [(de,["Think. Feel. Create","Aus Räumen werden Herzensorte.","In wie vielen Sekunden?<br>Egal. Wir nehmen den längeren Weg.","Momente, die verbinden."]),(en,["Think. Feel. Create","Turning spaces into places close to the heart.","How many seconds?<br>Doesn't matter. We're taking the long way.","Moments that bring us together."])]:
+for html,claims in [(de,["Think. Feel. Create.","Aus Räumen werden Herzensorte.","In wie vielen Sekunden?<br>Egal. Wir nehmen den längeren Weg.","Momente, die verbinden."]),(en,["Think. Feel. Create.","Turning spaces into places close to the heart.","How many seconds?<br>Doesn't matter. We're taking the long way.","Moments that bring us together."])]:
     for claim in claims:
         assert claim in html, claim
     assert "From Inspiration to Impact." in html
