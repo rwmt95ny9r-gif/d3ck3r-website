@@ -53,13 +53,13 @@ assert '.accent-rule' not in css and '.cta' not in css
 assert '.contact-button' in css and 'min-height: 44px' in css
 print('PASS: minimal bilingual hero, single contact email button, matching accent and legal operator regression checks.')
 
-# v0.5: complete bilingual project grid and verified internal navigation.
+# v0.7: complete bilingual project grid and verified internal navigation.
 for f in (root/'kosmos.html', root/'en/kosmos.html'):
     html=f.read_text()
-    assert html.count('class="kosmos-card"') == 6, f
-    assert html.count('class="kosmos-arrow"') == 5, f
+    assert html.count('class="kosmos-card"') == 7, f
+    assert html.count('class="kosmos-arrow"') == 6, f
     assert 'class="kosmos-next"><div class="kosmos-card"' in html, f
-    for url in ["https://minds4motion.com/","https://d2ce4i.com/","https://luogodelcuore.com/","https://von0auf100.com/","https://0911events.com/"]:
+    for url in ["https://minds4motion.com/","https://d2ce4i.com/","https://luogodelcuore.com/","https://von0auf100.com/","https://0911events.com/","https://eestor.com/"]:
         assert html.count('href="'+url+'"') == 1, (f,url)
     assert '0911events.de' not in html, f
 for f in pages:
@@ -77,3 +77,11 @@ for html,claims in [(de,["Think. Feel. Create.","Aus Räumen werden Herzensorte.
     assert "From Inspiration to Impact." in html
 assert 'grid-auto-rows: 1fr' in css
 print('PASS: bilingual project claims and flexible equal-height grid.')
+
+# v0.7: EESTOR occupies slot six; the final seventh card automatically spans both columns.
+for html,claim in [(de,"Eine Idee mit Geschichte."),(en,"An idea with a history.")]:
+    assert '<h2>EESTOR</h2>' in html and claim in html
+    assert html.index('<h2>0911EVENTS</h2>') < html.index('<h2>EESTOR</h2>') < html.index('class="kosmos-next"')
+    grid=html.split('<ul class="kosmos-grid"',1)[1].split('</ul>',1)[0]
+    assert grid.count('<li') == 7 and grid.rsplit('<li',1)[1].startswith(' class="kosmos-next">')
+print('PASS: EESTOR sixth project, seventh card Next Generation full-width rule.')
