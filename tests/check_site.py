@@ -53,14 +53,23 @@ assert '.accent-rule' not in css and '.cta' not in css
 assert '.contact-button' in css and 'min-height: 44px' in css
 print('PASS: minimal bilingual hero, single contact email button, matching accent and legal operator regression checks.')
 
-# v0.7: complete bilingual project grid and verified internal navigation.
+# v0.8: complete bilingual project grid and verified internal navigation.
 for f in (root/'kosmos.html', root/'en/kosmos.html'):
     html=f.read_text()
-    assert html.count('class="kosmos-card"') == 7, f
-    assert html.count('class="kosmos-arrow"') == 6, f
+    assert html.count('class="kosmos-card"') == 3, f
+    assert html.count('class="kosmos-card kosmos-pending"') == 4, f
+    assert html.count('class="kosmos-arrow"') == 2, f
+    assert html.count('class="kosmos-arrow kosmos-arrow-pending"') == 4, f
     assert 'class="kosmos-next"><div class="kosmos-card"' in html, f
-    for url in ["https://minds4motion.com/","https://d2ce4i.com/","https://luogodelcuore.com/","https://von0auf100.com/","https://0911events.com/","https://eestor.com/"]:
-        assert html.count('href="'+url+'"') == 1, (f,url)
+    for url in ["https://minds4motion.com/","https://d2ce4i.com/"]:
+        assert html.count('href="'+url+'" target="_blank" rel="external noopener noreferrer"') == 1, (f,url)
+    for url in ["https://luogodelcuore.com/","https://von0auf100.com/","https://0911events.com/","https://eestor.com/"]:
+        assert 'href="'+url+'"' not in html, (f,url)
+    assert html.count('target="_blank"') == 2, f
+    assert html.count('class="kosmos-sr-only"') == 2, f
+    assert html.count('class="kosmos-status"') == 4, f
+    assert ('In Entwicklung' if f.parent == root else 'In development') in html, f
+    assert 'assets/styles.css?v=0.8' in html, f
     assert '0911events.de' not in html, f
 for f in pages:
     assert 'kosmos.html' in f.read_text(), f
@@ -85,3 +94,12 @@ for html,claim in [(de,"Eine Idee mit Geschichte."),(en,"An idea with a history.
     grid=html.split('<ul class="kosmos-grid"',1)[1].split('</ul>',1)[0]
     assert grid.count('<li') == 7 and grid.rsplit('<li',1)[1].startswith(' class="kosmos-next">')
 print('PASS: EESTOR sixth project, seventh card Next Generation full-width rule.')
+
+# v0.8: inactive cards are noninteractive and visually distinct.
+assert '.kosmos-arrow-pending { color: #78858b; }' in css
+for html in (de,en):
+    pending=html.split('class="kosmos-card kosmos-pending"')[1:]
+    for chunk in pending:
+        card=chunk.split('</li>',1)[0]
+        assert 'href=' not in card and 'tabindex=' not in card and 'onclick=' not in card
+print('PASS: two secure new-tab links; four static pending cards and localized status.')
