@@ -1,3 +1,6 @@
+# Version 0.8 — 16 December 2026
+Only MINDS4MOTION and D2CE4I are active project links, opening in a new tab with noopener/noreferrer. The four projects in development retain static cards with grey arrows and localized status text; no external href, click handler or fake disabled link. NEXT GENERATION and all claims remain unchanged. Versioned CSS URL on the two Kosmos pages prevents stale arrow styles.
+
 # Version 0.7 — 16 December 2026
 Add EESTOR as sixth linked project to both Kosmos pages with a provisional heritage-oriented claim. Primary link: https://eestor.com/. The existing responsive grid automatically places NEXT GENERATION across both columns in its own final row. All existing project claims, links, layout and navigation remain unchanged.
 
