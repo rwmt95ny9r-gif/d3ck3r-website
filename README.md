@@ -1,5 +1,5 @@
 # D3CK3R
-Family-oriented website · Modern Heritage · v0.5
+Family-oriented website · Modern Heritage · v0.6
 
 ## Local preview
 From the repository root: `python3 -m http.server 8000`, then open http://localhost:8000.
