@@ -1,3 +1,6 @@
+# Version 0.7 — 16 December 2026
+Add EESTOR as sixth linked project to both Kosmos pages with a provisional heritage-oriented claim. Primary link: https://eestor.com/. The existing responsive grid automatically places NEXT GENERATION across both columns in its own final row. All existing project claims, links, layout and navigation remain unchanged.
+
 # Version 0.6 — 16 December 2026
 Replace project descriptions in the bilingual Kosmos with brand claims for MINDS4MOTION, LUOGO DEL CUORE, VON0AUF100 and 0911EVENTS. The latter is a provisional creative claim. Equal-height grid rows accommodate longer copy. D2CE4I and NEXT GENERATION, all links and global navigation remain unchanged.
 
