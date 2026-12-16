@@ -1,3 +1,6 @@
+# Version 0.6 — 16 December 2026
+Replace project descriptions in the bilingual Kosmos with brand claims for MINDS4MOTION, LUOGO DEL CUORE, VON0AUF100 and 0911EVENTS. The latter is a provisional creative claim. Equal-height grid rows accommodate longer copy. D2CE4I and NEXT GENERATION, all links and global navigation remain unchanged.
+
 # Version 0.5 — 16 December 2026
 Separate bilingual Kosmos/Cosmos page, global navigation and sitemap links. Five linked project cards and a non-link Next Generation card, expanding to full row when the final item is odd. The original home content, legal content, crest, accent and manual release mechanism remain unchanged. The Luogo del cuore URL is the planned production address; project links need not all be live yet.
 
