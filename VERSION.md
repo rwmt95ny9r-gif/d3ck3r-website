@@ -1,3 +1,6 @@
+# Version 0.9 — 23 December 2026
+Add monochrome LinkedIn (Business) and personal Instagram (Privat / Personal) links below the email action on both homepages. Local inline icons, muted silver with the existing petrol accent on hover/focus/active, direct profile URLs without tracking parameters, secure new-tab behaviour. Existing crest, navigation, Kosmos and legal content unchanged.
+
 # Version 0.8 — 16 December 2026
 Only MINDS4MOTION and D2CE4I are active project links, opening in a new tab with noopener/noreferrer. The four projects in development retain static cards with grey arrows and localized status text; no external href, click handler or fake disabled link. NEXT GENERATION and all claims remain unchanged. Versioned CSS URL on the two Kosmos pages prevents stale arrow styles.
 
