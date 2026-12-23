@@ -103,3 +103,19 @@ for html in (de,en):
         card=chunk.split('</li>',1)[0]
         assert 'href=' not in card and 'tabindex=' not in card and 'onclick=' not in card
 print('PASS: two secure new-tab links; four static pending cards and localized status.')
+
+# v0.9: personal and business contact links are confined to the homepage contact area.
+for f in (root/'index.html', root/'en/index.html'):
+    html=f.read_text()
+    contact=html.split('<section class="shell contact" id="kontakt"',1)[1].split('</section>',1)[0]
+    assert contact.count('class="social-link"') == 2, f
+    for url in ["https://www.linkedin.com/in/m1chaeld3ck3r/","https://www.instagram.com/m1ch1d3ck3r/"]:
+        assert contact.count('href="'+url+'" target="_blank" rel="external noopener noreferrer"') == 1, (f,url)
+        assert html.count('href="'+url+'"') == 1, (f,url)
+    assert '<span>Business</span>' in contact, f
+    assert ('<span>Privat</span>' if f.parent == root else '<span>Personal</span>') in contact, f
+    assert contact.count('aria-hidden="true" focusable="false"') == 2, f
+    assert 'utm_' not in contact and 'bqrl=' not in contact, f
+    assert 'assets/styles.css?v=0.9' in html, f
+assert '.social-link:hover, .social-link:focus-visible, .social-link:active { color: var(--accent); }' in css
+print('PASS: localized social profile links with accessible labels and safe new-tab behaviour.')
