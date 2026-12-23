@@ -33,6 +33,10 @@ main { flex: 1; }
 .contact h2 { margin: 0; font-size: 22px; font-weight: 550; letter-spacing: -.02em; }
 .contact-button { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--accent); border-radius: 2px; color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 500; line-height: 1.4; transition: background .2s; }
 .contact-button:hover { background: #0c1519; }
+.social-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; margin-top: 6px; }
+.social-link { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; color: var(--muted); font-size: 14px; font-weight: 400; text-decoration: none; transition: color .2s; }
+.social-link svg { width: 21px; height: 21px; flex: 0 0 21px; }
+.social-link:hover, .social-link:focus-visible, .social-link:active { color: var(--accent); }
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
 .footer-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-block: 20px; }
 .footer-nav { display: flex; gap: 20px; flex-wrap: wrap; }
